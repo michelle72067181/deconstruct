@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>解构 deconstruct</title><link rel="icon" href="/favicon.ico"><link rel="stylesheet" href="/style.css"><script defer src="/charts.js"></script><script defer src="/app.js"></script></head>
+<body>
+<aside class="rail"><a class="brand" href="#home"><span class="brand-mark" aria-hidden="true">解</span><span>解构<small>deconstruct</small></span></a>
+<nav aria-label="工作台导航"><a href="#home" data-nav="home">工作台</a><a href="#new/video" data-nav="video">视频拆解</a><a href="#new/book" data-nav="book">网文拆解</a><a href="#new/agent" data-nav="agent">Agent 源码</a><a href="#library" data-nav="library">报告库 <span id="report-count"></span></a></nav>
+<div class="rail-bottom">解构 · 理解 · 留存</div></aside>
+<div class="shell"><header class="topbar"><span id="page-context">拆解工作台</span><a href="#library">查看报告库 →</a></header>
+<main><div id="notice" role="alert" hidden></div>
+<section id="home-page"><div class="page-title"><div><p class="eyebrow">DECONSTRUCT / WORKSPACE</p><h1>拆解工作台</h1><p class="lead">把视频、故事和源码，整理成可以反复阅读的报告。</p></div></div>
+<div class="entry-grid"><a class="entry-card" href="#new/video"><span class="entry-label">VIDEO</span><h2>视频拆解</h2><p>B站链接或字幕</p><span class="entry-arrow" aria-hidden="true">↗</span></a><a class="entry-card" href="#new/book"><span class="entry-label">FICTION</span><h2>网文拆解</h2><p>文档与电子书 · 情节、人物与世界观</p><span class="entry-arrow" aria-hidden="true">↗</span></a><a class="entry-card" href="#new/agent"><span class="entry-label">AGENT</span><h2>Agent 源码</h2><p>GitHub / DeepWiki</p><span class="entry-arrow" aria-hidden="true">↗</span></a></div>
+<div class="section-heading"><h2>最近报告</h2><a href="#library">查看全部 →</a></div><div id="recent-reports" class="report-list"></div></section>
+<section id="new-page" hidden><div class="page-title"><p class="eyebrow" id="type-eyebrow"></p><h1 id="compose-title"></h1><p class="lead" id="compose-description"></p></div>
+<form id="compose" class="composer"><div id="url-field"><label id="url-label" for="source-url"></label><input id="source-url" type="text" maxlength="16000" placeholder="粘贴材料链接"></div>
+<div id="video-options"><div class="form-row"><label>报告类型<select id="video-category"><option value="study">完整学习教材</option><option value="daily">日常观察</option><option value="other">其他主题</option></select></label></div><details><summary>导入已有字幕</summary><label for="subtitle">带时间码的 SRT / VTT</label><textarea id="subtitle" rows="6"></textarea><input id="subtitle-file" type="file" accept=".srt,.vtt,text/plain"></details><label class="check"><input id="allowframes" type="checkbox"> 本次允许发送视频画面，辅助核对内容</label></div>
+<div id="book-options"><label for="pdf-file">小说文件</label><input id="pdf-file" type="file" accept=".docx,.pdf,.epub,.mobi,.txt,.md,.doc"><p class="hint">支持 Word（.docx）、PDF、EPUB、MOBI、TXT、Markdown（.md），最大 40MB。旧版 Word（.doc）请先另存为 .docx；扫描 PDF 请先做 OCR。</p><details><summary>AI 服务配置</summary><label>分析服务<select id="provider"><option value="codex">本机已登录的 Codex</option><option value="custom">自定义 API</option></select></label><div id="custom-provider" hidden><label>API 根地址<input id="endpoint" type="url" placeholder="https://…/v1"></label><label>模型<input id="model" type="text" autocomplete="off"></label><label>API 密钥<input id="api-key" type="password" autocomplete="off"></label><p class="hint">密钥仅用于本次任务，不写入报告和本地配置。</p></div></details></div>
+<div id="agent-options"><p class="hint">读取公开仓库的固定提交与有界源码样本，不执行仓库代码。报告会注明采样范围。</p></div>
+<div class="submit-row"><p class="hint">生成时将对应材料发送给所选AI服务，原始资料与报告保存在本机。</p><button id="submit" class="primary" type="submit">开始拆解</button></div></form>
+<div id="collection-overview">
+<div class="section-heading"><h2>本类报告</h2><button id="new-section" type="button">新建分区</button></div>
+<div id="section-cards" class="collection-grid" aria-label="报告分区"></div>
+</div>
+<div id="collection-detail" hidden>
+<nav id="collection-path" class="collection-path" aria-label="分区路径"></nav>
+<div class="section-heading"><h2 id="collection-heading"></h2><button id="new-folder" type="button" hidden>新建文件夹</button></div>
+<div id="folder-cards" class="collection-grid" aria-label="分区文件夹"></div>
+<div id="type-reports" class="report-list"></div>
+</div></section>
+<section id="library-page" hidden><div class="page-title"><p class="eyebrow">REPORT LIBRARY</p><h1>报告库</h1><p class="lead">三种材料，一处保存。</p></div><div class="filters" role="group" aria-label="报告类型"><button data-filter="all" class="selected">全部</button><button data-filter="video">视频</button><button data-filter="book">网文</button><button data-filter="agent">Agent</button></div><div id="library-reports" class="report-list"></div></section>
+<section id="reader-page" hidden></section>
+</main></div>
+<dialog id="annotation"><form id="termform"><h2 id="termname"></h2><label for="meaning">我的释义</label><textarea id="meaning" rows="5"></textarea><div class="dialog-actions"><button class="primary" type="submit">保存标记</button><button id="known" type="button">标成已懂</button><button id="close" type="button">关闭</button></div></form></dialog><button id="mark" class="primary selection-mark" hidden>标记所选文字</button>
+<dialog id="evidence-dialog"><h2 id="evidence-title"></h2><p id="evidence-quote" class="quote"></p><div id="evidence-text"></div><button id="evidence-close" type="button">关闭原文</button></dialog>
+<dialog id="collection-dialog" aria-labelledby="collection-title"><form id="collection-form">
+<h2 id="collection-title"></h2><label>名称<input id="collection-name" required maxlength="60"></label>
+<p class="hint" id="collection-error" role="alert" hidden></p>
+<div class="dialog-actions"><button class="primary" type="submit">创建</button><button id="collection-cancel" type="button">取消</button></div>
+</form></dialog>
+<dialog id="placement-dialog" aria-labelledby="placement-title"><form id="placement-form">
+<h2 id="placement-title">移动报告</h2><label>存放位置<select id="report-location" aria-label="存放位置"></select></label>
+<p class="hint" id="placement-error" role="alert" hidden></p>
+<div class="dialog-actions"><button class="primary" type="submit">保存位置</button><button id="placement-cancel" type="button">取消</button></div>
+</form></dialog>
+</body></html>

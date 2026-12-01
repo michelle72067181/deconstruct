@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>解构 deconstruct · 公开演示</title>
+<link rel="stylesheet" href="./style.css">
+<script defer src="./charts.js"></script>
+<script defer src="./app.js"></script>
+</head>
+<body>
+<header class="rail">
+  <a class="brand" href="./">解构 <span>deconstruct</span></a>
+  <nav aria-label="页面导航"><a href="#examples">开始演示</a><a href="#project">关于项目</a></nav>
+</header>
+<main>
+  <section class="intro">
+    <h1>把长内容拆成可核对的报告</h1>
+    <p>用三个自编样例，看解构如何整理网文、视频与 Agent 源码，并给每份报告附上可核对的依据。</p>
+    <button type="button" class="primary" data-sample="archive">开始演示</button>
+    <a class="source-link" href="./archive.pdf" target="_blank" rel="noopener">打开样例 PDF</a>
+  </section>
+  <section id="examples" aria-labelledby="examples-title">
+    <h2 id="examples-title">报告样例</h2>
+    <div class="cards">
+      <button type="button" data-sample="archive"><strong>网文拆解</strong><span>人物关系图和原文引文</span></button>
+      <button type="button" data-sample="video"><strong>视频拆解</strong><span>阅读笔记、折线图和绘图数据</span></button>
+      <button type="button" data-sample="agent"><strong>Agent 拆解</strong><span>执行步骤、工具权限和停止条件</span></button>
+    </div>
+  </section>
+  <article id="reader" class="reader" aria-label="报告" hidden tabindex="-1"></article>
+  <section id="project" class="project" aria-labelledby="project-title">
+    <h2 id="project-title">关于这个项目</h2>
+    <p>我更容易通过阅读掌握长视频里的知识，所以最先做了把课程整理成可阅读笔记的工具。后来我把小说和 Agent 源码纳入同一个工作台，沿用先拆解、再核对证据的使用方式。</p>
+    <p>我提出并确认了教材式笔记、实操图表和原文回查的需求，选择统一三类工作台，并规定用实际操作验收核心功能。Codex 协助实现和验证。</p>
+    <p>可以先读一份报告，再任选一个引文或数据点核对依据，看看这份报告能否帮你快速判断结论。</p>
+  </section>
+</main>
+</body>
+</html>

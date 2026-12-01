@@ -1,0 +1,9 @@
+data/
+.venv/
+__pycache__/
+*.pyc
+*.log
+.env
+.worktrees/
+verification/
+hr-trial-data/
